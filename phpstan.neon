@@ -2,3 +2,9 @@ parameters:
     level: max
     paths:
         - src
+
+    ignoreErrors:
+        # The trait is public API: it is used by consumers, not by this package.
+        -
+            identifier: trait.unused
+            path: src/Traits/ScrollToTop.php

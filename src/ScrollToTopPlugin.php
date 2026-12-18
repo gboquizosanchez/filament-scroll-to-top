@@ -8,12 +8,13 @@ use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
 
 final class ScrollToTopPlugin implements Plugin
 {
     public static function make(): static
     {
-        return app(static::class);
+        return app(self::class);
     }
 
     public function getId(): string
@@ -27,7 +28,7 @@ final class ScrollToTopPlugin implements Plugin
     {
         FilamentView::registerRenderHook(
             PanelsRenderHook::SCRIPTS_AFTER,
-            static fn() => view('filament-scroll-to-top::script'),
+            static fn (): View => view('filament-scroll-to-top::script'),
         );
     }
 }

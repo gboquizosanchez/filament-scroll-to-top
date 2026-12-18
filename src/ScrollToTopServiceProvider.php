@@ -10,6 +10,6 @@ final class ScrollToTopServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'filament-scroll-to-top');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'filament-scroll-to-top');
     }
 }

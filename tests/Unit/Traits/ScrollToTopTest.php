@@ -28,7 +28,7 @@ class TestComponent extends BaseComponent
 }
 
 it('dispatches the scroll-to-top event when the page changes', function (): void {
-    $component = new TestComponent();
+    $component = new TestComponent;
 
     $component->setPage(2);
 
@@ -36,7 +36,7 @@ it('dispatches the scroll-to-top event when the page changes', function (): void
 });
 
 it('still calls parent::setPage() when the page changes', function (): void {
-    $component = new TestComponent();
+    $component = new TestComponent;
 
     $component->setPage(3, 'page');
 
@@ -44,7 +44,7 @@ it('still calls parent::setPage() when the page changes', function (): void {
 });
 
 it('dispatches exactly one event per page change', function (): void {
-    $component = new TestComponent();
+    $component = new TestComponent;
 
     $component->setPage(2);
     $component->setPage(3);
@@ -54,7 +54,7 @@ it('dispatches exactly one event per page change', function (): void {
 });
 
 it('respects a custom page name', function (): void {
-    $component = new TestComponent();
+    $component = new TestComponent;
 
     $component->setPage(1, 'customPage');
 

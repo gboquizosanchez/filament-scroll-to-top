@@ -21,11 +21,9 @@ it('registers the filament-scroll-to-top view namespace', function (): void {
 });
 
 it('registers the scroll-to-top render hook on boot', function (): void {
-    FilamentView::spy();
-
     ScrollToTopPlugin::make()->boot(Mockery::mock(Panel::class));
 
-    FilamentView::shouldHaveReceived('registerRenderHook')
-        ->once()
-        ->with(PanelsRenderHook::SCRIPTS_AFTER, Mockery::type('callable'));
+    $html = FilamentView::renderHook(PanelsRenderHook::SCRIPTS_AFTER)->toHtml();
+
+    expect($html)->toContain('window.scrollTo');
 });
